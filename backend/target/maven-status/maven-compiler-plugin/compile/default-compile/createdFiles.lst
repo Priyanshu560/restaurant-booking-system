@@ -1,0 +1,6 @@
+com\example\restaurant\RestaurantApplication.class
+com\example\restaurant\service\BookingService.class
+com\example\restaurant\model\Booking.class
+com\example\restaurant\model\WaitlistEntry.class
+com\example\restaurant\model\BookingRequest.class
+com\example\restaurant\BookingController.class

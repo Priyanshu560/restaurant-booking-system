@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Restaurant Booking</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 750px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+
+input {
+    width: 95%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5a67d8;
+    transform: scale(1.05);
+}
+
+#msg {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f1f1f1;
+    border-radius: 8px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #667eea;
+    color: white;
+}
+
+td, th {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background: #f9f9f9;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Restaurant Table Booking System</h2>
+
+    <input id="name" placeholder="Enter Name">
+    <input id="date" type="date">
+    <input id="seats" type="number" placeholder="Number of Seats">
+
+    <button onclick="book()">Book Table</button>
+
+    <p id="msg"></p>
+
+    <div class="status">
+        <b>Total:</b> <span id="total"></span> |
+        <b>Booked:</b> <span id="booked"></span> |
+        <b>Available:</b> <span id="available"></span>
+    </div>
+
+    <h3 style="text-align:center;">Booking List</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Seats</th>
+                <th>Seat Numbers</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+async function loadStatus() {
+    const res = await fetch("http://localhost:8080/api/status");
+    const data = await res.json();
+
+    document.getElementById("total").innerText = data.totalSeats;
+    document.getElementById("booked").innerText = data.bookedSeats;
+    document.getElementById("available").innerText = data.availableSeats;
+
+    const table = document.getElementById("tableBody");
+    table.innerHTML = "";
+
+    data.bookings.forEach(b => {
+        table.innerHTML += `
+            <tr>
+                <td>${b.name}</td>
+                <td>${b.date}</td>
+                <td>${b.seats}</td>
+                <td>${b.seatNumbers ? b.seatNumbers.join(", ") : "-"}</td>
+            </tr>
+        `;
+    });
+}
+
+async function book() {
+    const name = document.getElementById("name").value;
+    const date = document.getElementById("date").value;
+    const seats = document.getElementById("seats").value;
+
+    if(!name || !date || !seats){
+        alert("Fill all fields");
+        return;
+    }
+
+    const res = await fetch("http://localhost:8080/api/book", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name, date, seats})
+    });
+
+    const data = await res.json();
+
+    document.getElementById("msg").innerText =
+        data.message + (data.allocatedSeats ? " | Seats: " + data.allocatedSeats.join(", ") : "");
+
+    loadStatus();
+}
+
+loadStatus();
+</script>
+
+</body>
+</html>

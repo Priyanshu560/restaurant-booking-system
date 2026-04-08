@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe | Premium Dining Experience</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #c9a96e; /* Gold */
+            --primary-hover: #b39256;
+            --bg-dark: #121212;
+            --bg-panel: #1e1e1e;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-color: #333;
+            --success: #4caf50;
+            --danger: #f44336;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Nav */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-height: 100;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Forms */
+        .panel {
+            background: var(--bg-panel);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        .form-row > .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.08);
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-sans);
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* UI Elements */
+        .status-pill {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .status-pill.available { background: rgba(76, 175, 80, 0.2); color: var(--success); }
+        .status-pill.full { background: rgba(244, 67, 54, 0.2); color: var(--danger); }
+
+        /* Tables */
+        .list-container {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-family: var(--font-serif);
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            width: auto;
+        }
+        .action-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: none;
+        }
+
+        /* Notifications */
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        #notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Luxe</div>
+        <div>Finest Dining & Reservations</div>
+    </nav>
+
+    <div class="container">
+        <!-- Booking Form Panel -->
+        <div class="panel">
+            <h2>Reserve a Table</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Experience culinary excellence in our premium atmosphere.</p>
+            
+            <form id="bookingForm" onsubmit="handleBook(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date" required onchange="checkAvailability()">
+                    </div>
+                    <div class="form-group">
+                        <label>Time Slot</label>
+                        <select id="timeSlot" required onchange="checkAvailability()">
+                            <option value="">Select Time</option>
+                            <option value="18:00">6:00 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Availability</label>
+                        <div style="padding: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 6px; border: 1px solid var(--border-color);">
+                            <span id="availabilityStatus" class="status-pill available">Select Date/Time</span>
+                            <span id="seatsLeft" style="float: right; color: var(--text-muted); font-size: 0.9rem;"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Guests</label>
+                        <input type="number" id="seats" min="1" max="10" value="2" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Table Preference</label>
+                    <select id="tableType">
+                        <option value="INDOOR">Indoor Dining</option>
+                        <option value="PATIO">Patio Seating</option>
+                        <option value="WINDOW">Window View</option>
+                        <option value="PRIVATE">Private Room</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Special Requests</label>
+                    <textarea id="specialRequests" rows="2" placeholder="Allergies, anniversaries, dietary requirements..."></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn">Confirm Reservation</button>
+            </form>
+        </div>
+
+        <!-- Dashboard / List Panel -->
+        <div class="panel">
+            <h2>Your Reservations</h2>
+            
+            <div class="list-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Details</th>
+                            <th>Table</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable">
+                        <tr><td colspan="4" style="text-align: center; color: var(--text-muted);">Loading reservations...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 style="margin-top: 3rem; font-size: 1.8rem;">Waitlist Status</h2>
+            <div class="list-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Slot</th>
+                            <th>Position</th>
+                        </tr>
+                    </thead>
+                    <tbody id="waitlistTable">
+                        <tr><td colspan="3" style="text-align: center; color: var(--text-muted);">Waitlist is empty</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+
+        // Set today as minimum date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+        document.getElementById('date').value = today;
+
+        function showNotification(msg, isSuccess = true) {
+            const notif = document.getElementById('notification');
+            notif.textContent = msg;
+            notif.style.background = isSuccess ? '#4caf50' : '#f44336';
+            notif.className = 'show';
+            setTimeout(() => notif.className = '', 4000);
+        }
+
+        async function checkAvailability() {
+            const date = document.getElementById('date').value;
+            const timeSlot = document.getElementById('timeSlot').value;
+            
+            if (!date || !timeSlot) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/status?date=${date}&timeSlot=${timeSlot}`);
+                const data = await res.json();
+                
+                const pill = document.getElementById('availabilityStatus');
+                const seatsLeft = document.getElementById('seatsLeft');
+                
+                if (data.availableSeats > 0) {
+                    pill.textContent = 'AVAILABLE';
+                    pill.className = 'status-pill available';
+                    seatsLeft.textContent = `${data.availableSeats} seats left`;
+                    document.getElementById('submitBtn').textContent = 'Confirm Reservation';
+                } else {
+                    pill.textContent = 'WAITLIST';
+                    pill.className = 'status-pill full';
+                    seatsLeft.textContent = 'Join Waitlist';
+                    document.getElementById('submitBtn').textContent = 'Join Waitlist';
+                }
+            } catch (e) {
+                console.error('Error fetching availability');
+            }
+        }
+
+        async function handleBook(e) {
+            e.preventDefault();
+            
+            const payload = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                date: document.getElementById('date').value,
+                timeSlot: document.getElementById('timeSlot').value,
+                tableType: document.getElementById('tableType').value,
+                seats: parseInt(document.getElementById('seats').value),
+                specialRequests: document.getElementById('specialRequests').value
+            };
+
+            try {
+                const res = await fetch(`${API_BASE}/book`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showNotification(data.message);
+                    document.getElementById('bookingForm').reset();
+                    document.getElementById('date').value = today;
+                } else if (data.waitlisted) {
+                    showNotification(data.message, false);
+                } else {
+                    showNotification(data.message || 'Error occurred', false);
+                }
+                
+                loadAllData();
+            } catch (err) {
+                showNotification('Network error occurred.', false);
+            }
+        }
+
+        async function loadBookings() {
+            try {
+                const res = await fetch(`${API_BASE}/bookings?status=CONFIRMED`);
+                const bookings = await res.json();
+                
+                const tbody = document.getElementById('bookingsTable');
+                tbody.innerHTML = '';
+                
+                if (bookings.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted);">No confirmed reservations</td></tr>';
+                    return;
+                }
+
+                bookings.forEach(b => {
+                    const row = `
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600;">${b.name}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted)">${b.seats} Guests</div>
+                            </td>
+                            <td>
+                                <div>${b.date}</div>
+                                <div style="font-size: 0.8rem; color: var(--primary)">${b.timeSlot}</div>
+                            </td>
+                            <td>
+                                <div>${b.tableType}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted)">Seats: ${b.seatNumbers.join(', ')}</div>
+                            </td>
+                            <td>
+                                <button class="action-btn" onclick="cancelBooking('${b.id}')">Cancel</button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function loadWaitlist() {
+            try {
+                const res = await fetch(`${API_BASE}/waitlist`);
+                const waitlist = await res.json();
+                
+                const tbody = document.getElementById('waitlistTable');
+                tbody.innerHTML = '';
+                
+                if (waitlist.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--text-muted);">Waitlist is empty</td></tr>';
+                    return;
+                }
+
+                waitlist.forEach(w => {
+                    const row = `
+                        <tr>
+                            <td>
+                                <div style="font-weight: 600;">${w.name}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted)">${w.seats} Guests</div>
+                            </td>
+                            <td>
+                                <div>${w.date}</div>
+                                <div style="font-size: 0.8rem; color: var(--primary)">${w.timeSlot}</div>
+                            </td>
+                            <td>
+                                <span class="status-pill available" style="background: rgba(201, 169, 110, 0.2); color: var(--primary);">#${w.position}</span>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function cancelBooking(id) {
+            if(!confirm("Are you sure you want to cancel this reservation?")) return;
+            
+            try {
+                const res = await fetch(`${API_BASE}/book/${id}`, { method: 'DELETE' });
+                const data = await res.json();
+                showNotification(data.message, data.success);
+                loadAllData();
+            } catch (e) {
+                showNotification('Error cancelling booking', false);
+            }
+        }
+
+        function loadAllData() {
+            loadBookings();
+            loadWaitlist();
+            checkAvailability();
+        }
+
+        // Initialize
+        loadAllData();
+    </script>
+</body>
+</html>
